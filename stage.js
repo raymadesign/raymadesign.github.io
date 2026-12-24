@@ -195,6 +195,7 @@ void main(){
 }`;
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none)').matches; // phones change the index picture by themselves: stills only there, videos would keep downloading
 const clamp = x => Math.min(1, Math.max(0, x));
 const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const SCENES = { // what each page asks of the picture
@@ -307,6 +308,7 @@ async function start(gl, canvas, { pictures, hover, indexBottom }) {
 
   // words: copy the text marked data-cloth, at its real position, into a texture
   const words = texture(gl.LINEAR_MIPMAP_LINEAR);
+  upload(words, new ImageData(1, 1)); // clear until printed: an empty texture reads as solid white
   const sheet = document.createElement('canvas'), pen = sheet.getContext('2d');
   function print() {
     const root = document.querySelector('[data-cloth]');
@@ -395,7 +397,7 @@ async function start(gl, canvas, { pictures, hover, indexBottom }) {
 
   // a = the picture on screen, b = the one coming
   let a = { pic: 0, scene: 'home' }, b = null, mixT = 0, want = null, trip = null;
-  const wake = (i, scene) => { pics[i].load(); if (!calm && scene !== 'project') pics[i].video?.play().catch(() => {}); };
+  const wake = (i, scene) => { pics[i].load(); if (!calm && scene !== 'project' && !(touch && scene === 'work')) pics[i].video?.play().catch(() => {}); };
   const rest = () => pics.forEach((p, i) => { if (i !== a.pic && i !== b?.pic && i !== want?.pic) p.video?.pause(); });
   const settle = () => { if (b) { a = b; b = null; mixT = 0; rest(); if (a.scene === 'project') pics[a.pic].video?.pause(); } };
 
@@ -495,7 +497,7 @@ async function start(gl, canvas, { pictures, hover, indexBottom }) {
       await Promise.all([pics[i].ready, document.fonts.ready]);
       resize();
       requestAnimationFrame(draw);
-      pics.forEach(p => p.load());
+      pics.forEach(p => p.later || p.load());
     },
     dissolve(i) { want = { pic: i, scene: 'work' }; if (!trip) pics[i].load(); },
     back(scene, i) { // returned from another site: straight to the page, no transition

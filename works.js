@@ -30,10 +30,22 @@ export const works = [
     media: [['chime-tree.jpg', 'chime-hooks.jpg'], ['chime-film.mp4'], ['chime-park.jpg', 'chime-hand.jpg'], ['chime-knife.jpg', 'chime-rack.jpg', 'chime-amethyst.jpg']],
   },
   {
+    id: 'shadow', name: 'Shadow', typology: 'Projection game', year: '2025–26',
+    text: 'A projection game you play with your shadow.\n\nNYU capstone, made by a team of seven.', made: 'Unity, camera, projector\nMy role: game design',
+    cover: 'shadow-cover', video: true, place: 'full',
+    media: [['shadow.mp4'], ['shadow-swim.mp4', 'shadow-reach.mp4']],
+  },
+  {
     id: 'moon', name: 'Moon', typology: 'Audio-reactive', year: 2026,
     text: 'Light rises from behind a moon made of grain.', made: 'TouchDesigner\nGod Rays by SARV',
     cover: 'moon-cover', video: true, place: 'side',
     media: [['moon.mp4']],
+  },
+  {
+    id: 'key', name: 'Key', typology: 'VJ visuals', year: 2026,
+    text: 'Audio-reactive visuals for Key, an electronic club.', made: 'Resolume Arena',
+    cover: 'key-burst', video: true, place: 'full',
+    media: [['key-burst.mp4'], ['key-orbit.mp4', 'key-rain.mp4'], ['key-cubes.mp4'], ['key-tunnel.mp4', 'key-lines.mp4']],
   },
   {
     id: 'paint', name: 'Paint', typology: 'Painting tool', year: 2026,
@@ -78,3 +90,10 @@ export const works = [
     media: [['vulnerable-armor.mp4'], ['armor-intact.jpg', 'armor-cracks.jpg'], ['armor-macro.jpg'], ['armor-set.jpg', 'armor-shatter.jpg'], ['armor-body.jpg', 'armor-scars.jpg']],
   },
 ];
+
+export const manifesto = {
+  name: 'Manifesto',
+  text: 'Laser-cut woodblocks. I printed one copy by hand.', made: 'Laser-cut wood, ink',
+  cover: 'manifesto-read',
+  media: [[['manifesto-cut.jpg', 'As cut'], ['manifesto-read.jpg', 'Mirrored', "Design is for everyone. Accessibility is a starting point for creativity, not an afterthought. I design for different bodies, abilities, and backgrounds. Interaction should spark curiosity. A small gesture can lead to a surprise. I want people to explore, experiment, and discover. Feeling matters more than perfection. I want people to feel joy, nostalgia, discomfort, tenderness, or curiosity. Even a small emotional response makes an experience meaningful. My personal stories are part of my practice. Identity, masculinity, East Asian culture, body image, memory, and emotion shape how I see the world. Play is a way of understanding. Through play, people question rules and find perspectives that words can’t carry. The audience is part of the artwork. Their choices, movements, and interpretations complete the work. I leave room for agency and the unexpected. Technology is a material, not the goal. I use technology for what it lets people feel, imagine, and share. The tool shapes the experience, but the feeling is what stays. Use technology poetically. Sensors, code, and screens can be gentle, strange, and expressive, not only efficient. Design with awareness and intention. Every image, symbol, and interaction carries history and cultural meaning. Intention matters, but so does interpretation. Be brave to shape your voice, but be precise when presenting it. Take risks while finding my voice. When I share it, be clear about what I’m saying and why. Beauty is worth pursuing. Beauty brings me joy and keeps me making. I won’t make something ugly just to be provocative."]], ['manifesto-animals.jpg']],
+};

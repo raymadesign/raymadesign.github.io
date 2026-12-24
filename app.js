@@ -1,4 +1,4 @@
-import { works } from './works.js';
+import { works, manifesto } from './works.js';
 import { createStage, grainTile } from './stage.js';
 
 // ---------- the passage from one page to the next, in milliseconds ----------
@@ -19,12 +19,13 @@ const views = { home: $('#home'), work: $('#work'), about: $('#about'), project:
 
 const real = works.filter(w => !w.draft);
 const stage = await createStage({
-  pictures: [{ name: 'beach', video: true, home: true }, ...real.map(w => ({ name: w.cover, video: w.video, place: w.place, keep: w.keep, tone: w.tone })), { name: 'lake', video: true }],
+  pictures: [{ name: 'beach', video: true, home: true }, ...real.map(w => ({ name: w.cover, video: w.video, place: w.place, keep: w.keep, tone: w.tone })), { name: 'lake', video: true }, { name: manifesto.cover, tone: manifesto.tone, later: true }],
   hover: HOVER,
   // on tall screens the subject sits under the index
   indexBottom: () => views.work.hidden ? .6 : $('table').getBoundingClientRect().bottom / innerHeight,
 });
-const pictureOf = w => real.indexOf(w) + 1, LAKE = real.length + 1; // the lake is behind About Me
+const LAKE = real.length + 1; // the lake is behind About Me
+const pictureOf = w => w === manifesto ? LAKE + 1 : real.indexOf(w) + 1;
 
 document.documentElement.style.setProperty('--grain', grainTile());
 
@@ -62,14 +63,14 @@ function fill(w) {
   $('#project h1').textContent = w.name;
   const [what, how] = document.querySelectorAll('.facts p');
   what.textContent = w.text || w.typology;
-  how.textContent = `${w.made}\n${w.year}`;
+  how.textContent = [w.made, w.year].filter(Boolean).join('\n');
   side.forEach((a, i) => real[i] === w ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   watch.disconnect();
   $('.media').replaceChildren(...w.media.map(row => {
     if (typeof row === 'string') return make('h2', row);
     const div = make('div');
     for (const item of row) {
-      const [file, label] = [item].flat(), fig = make('figure');
+      const [file, label, alt] = [item].flat(), fig = make('figure');
       const isVideo = file.endsWith('.mp4'), src = 'media/' + file, el = make(isVideo ? 'video' : 'img');
       fig.style.setProperty('--ar', 16 / 9);
       const measure = new Image();
@@ -83,7 +84,7 @@ function fill(w) {
         Object.assign(el, { muted: true, loop: true, playsInline: true, preload: 'none', poster: measure.src, controls: calm });
         el.setAttribute('aria-label', w.name);
         watch.observe(el);
-      } else el.alt = label ? `${w.name}, ${label}` : w.name;
+      } else el.alt = alt || (label ? `${w.name}, ${label}` : w.name);
       el.src = src;
       fig.append(el);
       if (file === w.sound && !calm) { // with reduced motion the video has its own controls
@@ -99,24 +100,27 @@ function fill(w) {
 }
 
 // ---------- moving between pages ----------
-let page = {}, moving = 0, indexScroll = 0;
+// page = what is on screen, aim = where we are heading (they differ during a passage), moving = number of the running passage, 0 = still
+let page = {}, aim = null, moving = 0, turns = 0, indexScroll = 0, outs = [];
 function read() {
   const [, id] = location.hash.split('/');
   const w = real.find(w => w.id === id);
   if (w) return { view: 'project', work: w, title: w.name, picture: pictureOf(w) };
+  if (location.hash === '#about/manifesto') return { view: 'project', work: manifesto, title: manifesto.name, picture: pictureOf(manifesto) };
   if (location.hash.startsWith('#work')) return { view: 'work', title: 'WORK', picture: pictureOf(lit) };
   if (location.hash === '#about') return { view: 'about', title: 'About Me', picture: LAKE };
   return { view: 'home', title: 'Ray', picture: 0 };
 }
 function put(next) {
   if (page.view === 'work') indexScroll = scrollY;
-  if (next.work) { fill(next.work); lit = next.work; }
+  if (next.work) { fill(next.work); if (next.work !== manifesto) lit = next.work; }
   page = next;
   if (next.work || next.view === 'about') stage.tone(next.picture).then(c => { if (page === next) document.documentElement.style.setProperty('--tone', `rgb(${c.map(v => Math.round(v * 255))})`); });
   for (const k in views) views[k].hidden = k !== next.view;
   header.hidden = next.view === 'home';
   header.classList.toggle('over', next.view === 'project' || (next.view !== 'home' && views[next.view].offsetHeight > innerHeight));
   document.title = next.view === 'home' ? 'Ray' : `${next.work ? next.work.name : next.view === 'about' ? 'About Me' : 'Work'}, Ray`;
+  if (next.view === 'about') stage.tone(pictureOf(manifesto)); // its picture is only needed from here
   scrollTo(0, next.view === 'work' ? indexScroll : 0);
   if (next.view === 'work') light(lit);
 }
@@ -124,32 +128,36 @@ const hush = () => { for (const v of document.querySelectorAll('.media video')) 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function go() {
   const next = read();
-  if (next.view === page.view && next.work === page.work) return;
+  if (aim && next.view === aim.view && next.work === aim.work) return;
+  aim = next;
+  if (next.view === 'about') for (const i of document.querySelectorAll('.photos img')) i.loading = 'eager'; // start now, ready when the page is
   hush();
-  const turn = ++moving;
+  const turn = moving = ++turns;
   const mine = () => turn === moving;
   const { leave, title: rise, arrive } = PASSAGE, ease = 'cubic-bezier(.4,0,.2,1)';
   const old = views[page.view], oldBar = page.view !== 'home' && next.view === 'home' ? header : null;
   stage.travel(next.view, next.picture, calm ? null : PASSAGE, next.title);
-  if (calm) { put(next); moving = 0; return; }
+  if (calm) { put(next); stage.print(); moving = 0; return; }
 
   title.textContent = next.title;
   for (const a of title.getAnimations()) a.cancel();
   const span = arrive[1] - rise[0], at = ms => (ms - rise[0]) / span;
   if (!stage.titles) title.animate([ // without WebGL: plain words
     { opacity: 0, filter: 'blur(16px)', transform: 'scale(.97)', easing: 'ease-out' },
-    { offset: at(arrive[0]), opacity: 1, filter: 'blur(0)', transform: 'scale(1)' },
-    { offset: at(rise[1]), opacity: 1, filter: 'blur(0)', transform: 'scale(1.005)', easing: 'ease-in' },
+    { offset: at(rise[1]), opacity: 1, filter: 'blur(0)', transform: 'scale(1)' },
+    { offset: at(arrive[0]), opacity: 1, filter: 'blur(0)', transform: 'scale(1.005)', easing: 'ease-in' },
     { opacity: 0, filter: 'blur(12px)', transform: 'scale(1.08)' },
   ], { delay: rise[0], duration: span, fill: 'backwards' });
-  const out = [old, oldBar].filter(Boolean).map(e => e.animate(
-    { opacity: [1, 0], filter: ['blur(0)', 'blur(8px)'] },
+  // start from what is visible now: a passage may begin while another is still running
+  const fading = [old, oldBar].filter(Boolean).map(e => [e, getComputedStyle(e).opacity]);
+  outs.splice(0).forEach(a => a.cancel());
+  outs = fading.map(([e, o]) => e.animate(
+    { opacity: [o, 0], filter: [`blur(${8 * (1 - o)}px)`, 'blur(8px)'] },
     { delay: leave[0], duration: leave[1] - leave[0], easing: ease, fill: 'forwards' }));
 
   await wait(arrive[0]);
-  out.forEach(a => a.cancel());
   if (!mine()) return;
-  gone.splice(0).forEach(a => a.cancel());
+  [...gone.splice(0), ...outs.splice(0)].forEach(a => a.cancel());
   const barWasHidden = header.hidden;
   put(next);
   stage.print();
@@ -165,17 +173,20 @@ async function go() {
 const gone = [];
 function comeBack() {
   if (!gone.length) return;
-  gone.splice(0).forEach(a => a.cancel());
+  [...gone.splice(0), ...outs.splice(0)].forEach(a => a.cancel());
   moving = 0;
   if (page.work) fill(page.work);
   stage.back(page.view, pictureNow());
+  aim = page;
+  go(); // the address may have moved on meanwhile
 }
 const pictureNow = () => page.view === 'work' ? pictureOf(lit) : page.picture;
 if (stage.titles && !calm) for (const a of document.querySelectorAll('a[href^="http"]')) a.addEventListener('click', async e => {
   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window: leave it to the browser
   e.preventDefault();
   if (gone.length) return;
-  const turn = ++moving;
+  const turn = moving = ++turns;
+  aim = null;
   hush();
   stage.travel('away', 0, PASSAGE, a.textContent);
   gone.push(...[views[page.view], header].map(el => el.animate({ opacity: [1, 0], filter: ['blur(0)', 'blur(8px)'] }, { duration: PASSAGE.leave[1], fill: 'forwards' })));
@@ -188,6 +199,6 @@ if (stage.titles && !calm) for (const a of document.querySelectorAll('a[href^="h
 addEventListener('pageshow', e => { if (e.persisted) comeBack(); });
 addEventListener('hashchange', go);
 history.scrollRestoration = 'manual';
-const first = read();
+const first = aim = read();
 put(first);
 stage.place(first.view, first.picture);
