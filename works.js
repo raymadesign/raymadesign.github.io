@@ -31,7 +31,7 @@ export const works = [
   },
   {
     id: 'shadow', name: 'Shadow', typology: 'Projection game', year: '2025–26',
-    text: 'A projection game you play with your shadow.\n\nNYU capstone, made by a team of seven.', made: 'Unity, camera, projector\nMy role: game design',
+    text: 'A projection game you play with your shadow.\n\nNYU capstone, made by a team of seven.', made: 'Unity, TouchDesigner, camera, projector\nMy role: game designer / tech art',
     cover: 'shadow-cover', video: true, place: 'full',
     media: [['shadow.mp4'], ['shadow-swim.mp4', 'shadow-reach.mp4']],
   },
