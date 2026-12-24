@@ -28,7 +28,7 @@ header {
 header > a { font-size: calc(22px * var(--size)); line-height: 1; }
 header nav { display: flex; gap: 28px; line-height: 1; }
 header a { pointer-events: auto; padding: 12px; margin: -12px; }
-header a:hover, aside a:hover, #about a:hover, .media button:hover { text-decoration: underline 1px; text-underline-offset: .35em; }
+header a:hover, aside a:hover, #about a:hover, .media a:hover, .media button:hover { text-decoration: underline 1px; text-underline-offset: .35em; }
 
 /* pictures scrolling up behind the name fall out of focus */
 header.over::before, header.over::after {
@@ -96,6 +96,7 @@ tbody tr:not([data-draft]) { cursor: pointer; }
 .media figure.tall:only-child { max-width: calc(84vh * var(--ar)); } /* a tall picture on its own stays inside the window */
 .media img, .media video { width: 100%; aspect-ratio: var(--ar); display: block; background: #0003; }
 .media h2 { font-size: inherit; font-weight: inherit; border-top: 1px solid #ffffff4d; margin-top: 8vh; padding-top: 12px; }
+.media figure > a { display: inline-block; padding: 10px 12px 12px 0; }
 .media button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 10px 12px 12px 0; }
 figcaption { font-size: calc(12px * var(--size)); padding: 6px 0 10px; }
 aside nav { position: sticky; top: calc(var(--edge) + 58px); display: grid; justify-items: start; font-size: calc(12px * var(--size)); line-height: 1.3; }

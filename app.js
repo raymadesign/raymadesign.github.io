@@ -92,6 +92,7 @@ function fill(w) {
         b.onclick = () => { el.muted = !el.muted; b.textContent = el.muted ? 'Play sound' : 'Mute'; };
         fig.append(b);
       }
+      if (file === w.live?.file) { const a = make('a', w.live.label); a.href = w.live.page; fig.append(a); }
       if (label) fig.append(make('figcaption', label));
       div.append(fig);
     }

@@ -54,6 +54,13 @@ export const works = [
     media: [['paint-ash.mp4'], 'Other effects', [['planet.jpg', 'Planet'], ['planet-fur.jpg', 'Fur'], ['planet-relief.jpg', 'Relief']]],
   },
   {
+    id: 'optical-illusion', name: 'Optical Illusion', typology: 'Interactive sketch', year: 2026,
+    text: 'A cube that seems to sit behind the screen. The camera follows your head and the view shifts as you move.', made: 'p5.js, ml5.js, webcam',
+    cover: 'optical-illusion', video: true, place: 'side',
+    media: [['optical-illusion.mp4']],
+    live: { file: 'optical-illusion.mp4', page: 'optical-illusion/', label: 'Open with camera' }, // the real sketch, on its own page
+  },
+  {
     id: 'fireworkish', name: 'Fireworkish', typology: 'Generative art', year: 2026,
     text: '', made: 'TouchDesigner',
     cover: 'fireworkish-cover', video: true, place: 'full',
