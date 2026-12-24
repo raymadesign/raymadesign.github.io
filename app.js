@@ -1,4 +1,4 @@
-import { works, manifesto } from './works.js';
+import { works, manifesto, resume } from './works.js';
 import { createStage, grainTile } from './stage.js';
 
 // ---------- the passage from one page to the next, in milliseconds ----------
@@ -25,7 +25,8 @@ const stage = await createStage({
   indexBottom: () => views.work.hidden ? .6 : $('table').getBoundingClientRect().bottom / innerHeight,
 });
 const LAKE = real.length + 1; // the lake is behind About Me
-const pictureOf = w => w === manifesto ? LAKE + 1 : real.indexOf(w) + 1;
+const extra = { manifesto, resume }; // pages under About Me, at #about/name
+const pictureOf = w => w === resume ? LAKE : w === manifesto ? LAKE + 1 : real.indexOf(w) + 1;
 
 document.documentElement.style.setProperty('--grain', grainTile());
 
@@ -64,6 +65,11 @@ function fill(w) {
   const [what, how] = document.querySelectorAll('.facts p');
   what.textContent = w.text || w.typology;
   how.textContent = [w.made, w.year].filter(Boolean).join('\n');
+  for (const [label, href] of w.links ?? []) {
+    const a = make('a', label); a.href = href;
+    if (href.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
+    how.append(a);
+  }
   side.forEach((a, i) => real[i] === w ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   watch.disconnect();
   $('.media').replaceChildren(...w.media.map(row => {
@@ -97,7 +103,25 @@ function fill(w) {
       div.append(fig);
     }
     return div;
-  }));
+  }), ...(w.sections ?? []).map(section));
+}
+// one part of the resume
+function section([name, items]) {
+  const part = make('section'), list = make('div');
+  for (const i of items) {
+    const item = make('div');
+    if (i.title) {
+      const h = make('h3'), what = make('span'), title = make(i.id ? 'a' : 'span', i.title);
+      if (i.id) title.href = '#work/' + i.id;
+      what.append(title, i.rest ? ', ' + i.rest : '');
+      h.append(what, make('span', i.when));
+      item.append(h);
+    }
+    item.append(...i.lines.map(t => make('p', t)));
+    list.append(item);
+  }
+  part.append(make('h2', name), list);
+  return part;
 }
 
 // ---------- moving between pages ----------
@@ -107,14 +131,15 @@ function read() {
   const [, id] = location.hash.split('/');
   const w = real.find(w => w.id === id);
   if (w) return { view: 'project', work: w, title: w.name, picture: pictureOf(w) };
-  if (location.hash === '#about/manifesto') return { view: 'project', work: manifesto, title: manifesto.name, picture: pictureOf(manifesto) };
+  const e = location.hash.startsWith('#about/') && Object.hasOwn(extra, id) && extra[id];
+  if (e) return { view: 'project', work: e, title: e.name, picture: pictureOf(e) };
   if (location.hash.startsWith('#work')) return { view: 'work', title: 'WORK', picture: pictureOf(lit) };
   if (location.hash === '#about') return { view: 'about', title: 'About Me', picture: LAKE };
   return { view: 'home', title: 'Ray', picture: 0 };
 }
 function put(next) {
   if (page.view === 'work') indexScroll = scrollY;
-  if (next.work) { fill(next.work); if (next.work !== manifesto) lit = next.work; }
+  if (next.work) { fill(next.work); if (real.includes(next.work)) lit = next.work; }
   page = next;
   if (next.work || next.view === 'about') stage.tone(next.picture).then(c => { if (page === next) document.documentElement.style.setProperty('--tone', `rgb(${c.map(v => Math.round(v * 255))})`); });
   for (const k in views) views[k].hidden = k !== next.view;

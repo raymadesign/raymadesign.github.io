@@ -98,6 +98,34 @@ export const works = [
   },
 ];
 
+export const resume = {
+  name: 'Resume',
+  text: 'Ray (Hongyi) Ma\nNew York, NY',
+  links: [['hello@raymadesign.com', 'mailto:hello@raymadesign.com'], ['Download PDF', 'Ray-Ma-Resume.pdf']],
+  media: [],
+  sections: [
+    ['Education', [
+      { title: 'Parsons School of Design, The New School', when: '2026 – 2028 (expected)', lines: ['MFA, Design and Technology'] },
+      { title: 'New York University, Tisch School of the Arts', when: '2023 – 2026', lines: ['BFA, Game Design. Minor in Interactive Media Arts'] },
+    ]],
+    ['Experience', [
+      { title: 'TouchDesigner and Exhibition Intern', rest: 'Bowu Space, Beijing', when: 'Summer 2026', lines: ['Made interactive work in TouchDesigner for “Maize, Gold, Jaguar: A Grand Exhibition of Ancient Maya and Andean Civilizations”, in collaboration with the Capital Museum, Beijing.'] },
+      { title: 'Freelance VJ', id: 'key', rest: 'Key (electronic club)', when: '2026', lines: ['Made audio-reactive visuals in Resolume Arena.'] },
+      { title: 'Game Designer Intern', rest: 'Perfect World, Beijing', when: 'Summer 2025', lines: ['Reworked and maintained existing designs for an MMORPG.'] },
+      { title: 'Game Publishing Intern', rest: 'Tencent Games, Shanghai', when: 'Summer 2024', lines: ['Designed events and did research for a mobile soccer game.'] },
+    ]],
+    ['TouchDesigner plugins', [
+      { title: 'Knot', id: 'knot', rest: 'motion tool', when: '2026', lines: ['Designed and built a tool for instancing and complex motion visuals.'] },
+      { title: 'Dust', id: 'dust', rest: 'particle tool', when: '2026', lines: ['Built a tool that turns any point cloud or POP into dust and works with other POPs.'] },
+      { title: 'Paint', id: 'paint', rest: 'painting tool', when: '2026', lines: ['Built a tool for painting directly onto 3D forms. In its Ash effect, stone breaks apart wherever the user paints.'] },
+      { title: 'Datamosh', id: 'datamosh', rest: 'video tool', when: '2026', lines: ['Built a tool that datamoshes any video inside TouchDesigner.'] },
+    ]],
+    ['Skills', [
+      { lines: ['Interactive: TouchDesigner, Resolume Arena, Isadora, Unity, C#, p5.js, MediaPipe', 'Fabrication: 3D printing, laser cutting', 'Design: Illustrator, Photoshop, InDesign', 'Languages: English, Mandarin'] },
+    ]],
+  ],
+};
+
 export const manifesto = {
   name: 'Manifesto',
   text: 'Laser-cut woodblocks. I printed one copy by hand.', made: 'Laser-cut wood, ink',
