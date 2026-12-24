@@ -72,15 +72,16 @@ tbody tr:not([data-draft]) { cursor: pointer; }
 #about .words { width: 38%; padding-top: calc(21vh - 96px); }
 /* one cluster: every photo touches its neighbours, whole, never overlapping or turned; only the outline is ragged.
    x, y and w are hundredths of the width. Height = w × 1.334 (blue: × 1.7783), so changing one moves the ones it touches */
-.photos { position: relative; container-type: inline-size; place-self: start end; width: 78%; aspect-ratio: 100 / 117.4; }
+.photos { position: relative; container-type: inline-size; place-self: start end; width: 78%; aspect-ratio: 100 / 149.5; }
 .photos img { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); height: auto; }
 .photos :nth-child(1) { --x: 25.997; --y: 45.356; --w: 18.003; } /* blue */
-.photos :nth-child(2) { --x: 68; --y: 37.352; --w: 30; } /* vessel */
-.photos :nth-child(3) { --x: 34; --y: 0; --w: 34; } /* show */
-.photos :nth-child(4) { --x: 44; --y: 45.356; --w: 24; } /* paris */
-.photos :nth-child(5) { --x: 68; --y: 18.676; --w: 14; } /* cards */
-.photos :nth-child(6) { --x: 52; --y: 77.372; --w: 30; } /* hug */
-.photos :nth-child(7) { --x: 28; --y: 77.372; --w: 24; } /* arch */
+.photos :nth-child(2) { --x: 22; --y: 109.388; --w: 30; } /* vessel */
+.photos :nth-child(3) { --x: 44; --y: 45.356; --w: 24; } /* paris */
+.photos :nth-child(4) { --x: 68; --y: 18.676; --w: 14; } /* cards */
+.photos :nth-child(5) { --x: 52; --y: 77.372; --w: 30; } /* hug */
+.photos :nth-child(6) { --x: 28; --y: 77.372; --w: 24; } /* arch */
+.photos :nth-child(7) { --x: 68; --y: 37.352; --w: 30; } /* canal */
+.photos :nth-child(8) { --x: 34; --y: 0; --w: 34; } /* moma */
 #about p { max-width: 30em; font-size: calc(clamp(18px, 1.5vw, 24px) * var(--size)); margin-top: 1.4em; text-wrap: pretty; }
 #about .words a { display: inline-block; padding: 10px 0; margin: -10px 0; }
 
@@ -117,14 +118,15 @@ aside a[aria-current] { opacity: 1; text-decoration: underline 1px; text-underli
   th:nth-child(3), td:nth-child(3) { width: 16%; }
   #about { display: block; padding-top: 19vh; }
   #about .words { width: auto; padding: 0; margin: 0 0 9vh; }
-  .photos { width: 100%; aspect-ratio: 100 / 255; }
+  .photos { width: 100%; aspect-ratio: 100 / 329.7; }
   .photos :nth-child(1) { --x: 57.138; --y: 82.708; --w: 42.862; } /* blue */
-  .photos :nth-child(2) { --x: 0; --y: 82.708; --w: 57.138; } /* vessel */
-  .photos :nth-child(3) { --x: 0; --y: 0; --w: 62; } /* show */
-  .photos :nth-child(4) { --x: 0; --y: 158.93; --w: 36; } /* paris */
-  .photos :nth-child(5) { --x: 62; --y: 32.016; --w: 38; } /* cards */
-  .photos :nth-child(6) { --x: 36; --y: 158.93; --w: 64; } /* hug */
-  .photos :nth-child(7) { --x: 0; --y: 206.954; --w: 36; } /* arch */
+  .photos :nth-child(2) { --x: 36; --y: 244.306; --w: 64; } /* vessel */
+  .photos :nth-child(3) { --x: 0; --y: 158.93; --w: 36; } /* paris */
+  .photos :nth-child(4) { --x: 62; --y: 32.016; --w: 38; } /* cards */
+  .photos :nth-child(5) { --x: 36; --y: 158.93; --w: 64; } /* hug */
+  .photos :nth-child(6) { --x: 0; --y: 206.954; --w: 36; } /* arch */
+  .photos :nth-child(7) { --x: 0; --y: 82.708; --w: 57.138; } /* canal */
+  .photos :nth-child(8) { --x: 0; --y: 0; --w: 62; } /* moma */
   #project { display: block; }
   #project h1 { padding-top: 19vh; }
   .facts { grid-template-columns: 1fr; gap: 16px; }

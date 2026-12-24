@@ -19,7 +19,7 @@ const views = { home: $('#home'), work: $('#work'), about: $('#about'), project:
 
 const real = works.filter(w => !w.draft);
 const stage = await createStage({
-  pictures: [{ name: 'beach', video: true, home: true }, ...real.map(w => ({ name: w.cover, video: w.video, place: w.place, keep: w.keep })), { name: 'lake', video: true }],
+  pictures: [{ name: 'beach', video: true, home: true }, ...real.map(w => ({ name: w.cover, video: w.video, place: w.place, keep: w.keep, tone: w.tone })), { name: 'lake', video: true }],
   hover: HOVER,
   // on tall screens the subject sits under the index
   indexBottom: () => views.work.hidden ? .6 : $('table').getBoundingClientRect().bottom / innerHeight,

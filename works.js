@@ -6,6 +6,12 @@ export const works = [
     media: [['linea-hand.jpg', 'linea-desk.jpg'], ['linea.mp4', 'linea-close.mp4', 'linea-print.mp4']],
   },
   {
+    id: 'blue-blood-luster', name: 'Blue Blood Luster', typology: 'Bracelet', year: 2026,
+    text: 'A bracelet that bites the wrist.\n\nReference: Blood Luster, from Hedi Slimane’s menswear for Saint Laurent.', made: 'PLA, 3D-printed',
+    cover: 'blood-luster-cover', video: true, place: 'side', keep: [0, .95], tone: [.05, .085, .27],
+    media: [['blood-luster.mp4', 'blood-luster-print.jpg'], ['blood-luster-concept.jpg']],
+  },
+  {
     id: 'knot', name: 'Knot', typology: 'Motion tool', year: 2026,
     text: 'I wanted a TouchDesigner motion tool for instancing and complex visuals that is easy to use and beautiful to look at. It is where math and geometry meet aesthetics.', made: 'Custom TouchDesigner plugin\nRendered with Soleil by SARV',
     cover: 'knot', video: true, place: 'side', keep: [.5, 0],

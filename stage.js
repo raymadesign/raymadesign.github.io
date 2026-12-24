@@ -294,12 +294,12 @@ async function start(gl, canvas, { pictures, hover, indexBottom }) {
   const pics = pictures.map(info => {
     const pic = { ...info, keep: info.keep ?? [0, 0], tex: texture(gl.LINEAR_MIPMAP_LINEAR), w: 16, h: 9, shown: -1 };
     if (info.video) pic.video = Object.assign(document.createElement('video'), { src: `media/${info.name}.mp4`, muted: true, loop: true, playsInline: true, preload: 'none' });
-    pic.tone = [.07, .07, .07];
+    pic.tone = info.tone ?? [.07, .07, .07];
     pic.load = () => pic.ready ??= (async () => {
       const still = new Image();
       still.src = `media/${info.name}.jpg`;
       await still.decode();
-      pic.tone = toneOf(still);
+      pic.tone = info.tone ?? toneOf(still);
       if (pic.shown < 0) { upload(pic.tex, still); pic.w = still.naturalWidth; pic.h = still.naturalHeight; }
     })().catch(console.error);
     return pic;
@@ -519,7 +519,7 @@ function plain({ pictures }) {
   const still = i => `media/${pictures[i].name}.jpg`;
   const show = i => { document.body.style.backgroundImage = `linear-gradient(#0008,#0008), url(${still(i)})`; };
   const go = (scene, i) => { if (scene === 'project') document.body.style.background = 'var(--grain) fixed, var(--tone)'; else { document.body.style.background = ''; show(i); } };
-  return { print() {}, place: go, dissolve: show, travel: go, async tone(i) { const m = new Image(); m.src = still(i); await m.decode(); return toneOf(m); } };
+  return { print() {}, place: go, dissolve: show, travel: go, async tone(i) { const m = new Image(); m.src = still(i); await m.decode(); return pictures[i].tone ?? toneOf(m); } };
 }
 
 export async function createStage(options) {
