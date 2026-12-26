@@ -12,6 +12,20 @@ export const works = [
     media: [['blood-luster.mp4', 'blood-luster-print.jpg'], ['blood-luster-concept.jpg']],
   },
   {
+    id: 'phase', name: 'Phase', typology: 'Music player', year: 2026,
+    text: 'A Spotify player for the desktop, built like a rack of analog gear. The panel is printed in the colors of the cover that is playing.', made: 'Windows app\nC#, JavaScript, WebGL',
+    cover: 'phase-cover', video: true, place: 'side', keep: [.8, 0],
+    media: [
+      ['phase-studio.mp4'], ['phase-change.mp4'], ['phase-turn.mp4', 'phase-night.mp4'], ['phase-rack.mp4'],
+      ['phase-pictures.mp4'], ['phase-words.mp4', 'phase-karaoke.mp4'],
+      'Modules',
+      [['phase-disc.mp4', 'Disc'], ['phase-keys.mp4', 'Transport'], ['phase-level.mp4', 'Level']],
+      [['phase-master.mp4', 'Master'], ['phase-volume.mp4', 'Volume'], ['phase-output.mp4', 'Output']],
+      [['phase-matrix.mp4', 'Mod matrix'], ['phase-lfo.mp4', 'LFO'], ['phase-eq.mp4', 'EQ']],
+      [['phase-picture.mp4', 'Picture'], ['phase-switch.mp4', 'Switch'], ['phase-sound.mp4', 'Sound']],
+    ],
+  },
+  {
     id: 'knot', name: 'Knot', typology: 'Motion tool', year: 2026,
     text: 'I wanted a TouchDesigner motion tool for instancing and complex visuals that is easy to use and beautiful to look at. It is where math and geometry meet aesthetics.', made: 'Custom TouchDesigner plugin\nRendered with Soleil by SARV',
     cover: 'knot', video: true, place: 'side', keep: [.5, 0],
