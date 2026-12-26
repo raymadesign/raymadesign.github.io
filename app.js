@@ -1,8 +1,8 @@
-import { works, manifesto, resume } from './works.js';
-import { createStage, grainTile } from './stage.js';
+import { works, manifesto, resume } from './works.js?v=d3307828';
+import { createStage, grainTile } from './stage.js?v=d3307828';
 
 // ---------- language: /zh/ is the same site with the words from works-zh.js ----------
-const zh = document.documentElement.lang.startsWith('zh') && await import('./works-zh.js');
+const zh = document.documentElement.lang.startsWith('zh') && await import('./works-zh.js?v=d3307828');
 if (zh) zh.translate({ works, manifesto, resume });
 const say = t => zh ? zh.words[t] ?? t : t;
 const file_ = f => new URL(f, import.meta.url).href; // files sit next to this script, not next to /zh/

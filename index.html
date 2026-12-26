@@ -22,8 +22,8 @@
 try { var lang = localStorage.getItem('lang'); } catch {}
 if (/^zh/i.test(lang || navigator.language)) location.replace('zh/' + location.search + location.hash);
 </script>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css?v=d3307828">
+<link rel="stylesheet" href="style.css?v=d3307828">
 <noscript><style>[hidden] { display: block !important; } #home, #project, #stage { display: none !important; } header { position: static; } body { background: #15171a; } #plain { padding: 0 var(--edge) 12vh; } #plain article { padding-top: 8vh; } #plain img { max-width: 100%; height: auto; }</style></noscript>
 </head>
 <body>
@@ -215,6 +215,6 @@ if (/^zh/i.test(lang || navigator.language)) location.replace('zh/' + location.s
 <script>document.getElementById("plain").remove(); document.querySelector("tbody").replaceChildren();</script>
 
 <div id="title" aria-hidden="true"></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=d3307828"></script>
 </body>
 </html>
