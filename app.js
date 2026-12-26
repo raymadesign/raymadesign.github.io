@@ -1,6 +1,19 @@
 import { works, manifesto, resume } from './works.js';
 import { createStage, grainTile } from './stage.js';
 
+// ---------- language: /zh/ is the same site with the words from works-zh.js ----------
+const zh = document.documentElement.lang.startsWith('zh') && await import('./works-zh.js');
+if (zh) zh.translate({ works, manifesto, resume });
+const say = t => zh ? zh.words[t] ?? t : t;
+const file_ = f => new URL(f, import.meta.url).href; // files sit next to this script, not next to /zh/
+for (const a of document.querySelectorAll('a[data-lang]')) {
+  const to = a.getAttribute('href');
+  a.addEventListener('click', () => {
+    try { localStorage.setItem('lang', a.dataset.lang); } catch {}
+    a.href = to + location.hash; // the same page in the other language
+  });
+}
+
 // ---------- the passage from one page to the next, in milliseconds ----------
 export const PASSAGE = {
   leave: [0, 200],     // the old page loses focus and darkens
@@ -66,7 +79,7 @@ function fill(w) {
   what.textContent = w.text || w.typology;
   how.textContent = [w.made, w.year].filter(Boolean).join('\n');
   for (const [label, href] of w.links ?? []) {
-    const a = make('a', label); a.href = href;
+    const a = make('a', label); a.href = file_(href);
     if (href.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
     how.append(a);
   }
@@ -77,7 +90,7 @@ function fill(w) {
     const div = make('div');
     for (const item of row) {
       const [file, label, alt] = [item].flat(), fig = make('figure');
-      const isVideo = file.endsWith('.mp4'), src = 'media/' + file, el = make(isVideo ? 'video' : 'img');
+      const isVideo = file.endsWith('.mp4'), src = file_('media/' + file), el = make(isVideo ? 'video' : 'img');
       fig.style.setProperty('--ar', 16 / 9);
       const measure = new Image();
       measure.onload = () => {
@@ -94,11 +107,11 @@ function fill(w) {
       el.src = src;
       fig.append(el);
       if (file === w.sound && !calm) { // with reduced motion the video has its own controls
-        const b = make('button', 'Play sound');
-        b.onclick = () => { el.muted = !el.muted; b.textContent = el.muted ? 'Play sound' : 'Mute'; };
+        const b = make('button', say('Play sound'));
+        b.onclick = () => { el.muted = !el.muted; b.textContent = say(el.muted ? 'Play sound' : 'Mute'); };
         fig.append(b);
       }
-      if (file === w.live?.file) { const a = make('a', w.live.label); a.href = w.live.page; fig.append(a); }
+      if (file === w.live?.file) { const a = make('a', w.live.label); a.href = file_(w.live.page); fig.append(a); }
       if (label) fig.append(make('figcaption', label));
       div.append(fig);
     }
@@ -113,7 +126,7 @@ function section([name, items]) {
     if (i.title) {
       const h = make('h3'), what = make('span'), title = make(i.id ? 'a' : 'span', i.title);
       if (i.id) title.href = '#work/' + i.id;
-      what.append(title, i.rest ? ', ' + i.rest : '');
+      what.append(title, i.rest ? (zh ? '，' : ', ') + i.rest : '');
       h.append(what, make('span', i.when));
       item.append(h);
     }
@@ -133,8 +146,8 @@ function read() {
   if (w) return { view: 'project', work: w, title: w.name, picture: pictureOf(w) };
   const e = location.hash.startsWith('#about/') && Object.hasOwn(extra, id) && extra[id];
   if (e) return { view: 'project', work: e, title: e.name, picture: pictureOf(e) };
-  if (location.hash.startsWith('#work')) return { view: 'work', title: 'WORK', picture: pictureOf(lit) };
-  if (location.hash === '#about') return { view: 'about', title: 'About Me', picture: LAKE };
+  if (location.hash.startsWith('#work')) return { view: 'work', title: zh ? say('Work') : 'WORK', picture: pictureOf(lit) };
+  if (location.hash === '#about') return { view: 'about', title: say('About Me'), picture: LAKE };
   return { view: 'home', title: 'Ray', picture: 0 };
 }
 function put(next) {
@@ -145,7 +158,7 @@ function put(next) {
   for (const k in views) views[k].hidden = k !== next.view;
   header.hidden = next.view === 'home';
   header.classList.toggle('over', next.view === 'project' || (next.view !== 'home' && views[next.view].offsetHeight > innerHeight));
-  document.title = next.view === 'home' ? 'Ray' : `${next.work ? next.work.name : next.view === 'about' ? 'About Me' : 'Work'}, Ray`;
+  document.title = next.view === 'home' ? 'Ray' : `${next.work ? next.work.name : say(next.view === 'about' ? 'About Me' : 'Work')}, Ray`;
   if (next.view === 'about') stage.tone(pictureOf(manifesto)); // its picture is only needed from here
   scrollTo(0, next.view === 'work' ? indexScroll : 0);
   if (next.view === 'work') light(lit);

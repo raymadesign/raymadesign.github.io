@@ -10,6 +10,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+a[data-lang] { font-family: var(--face), sans-serif; }
+:root:lang(zh) :is(.facts, .words, .media section) p { line-height: 1.65; }
 a:focus-visible, button:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
 h1 { font-weight: inherit; }
 h1:focus { outline: none; }
@@ -51,6 +53,7 @@ main { position: relative; z-index: 1; }
 #home nav > :last-child { justify-self: end; }
 #home p { text-align: center; margin-top: clamp(22px, 3.4svh, 34px); }
 #home a { padding: 12px; margin: -12px; }
+#home > a { position: absolute; top: max(20px, 2.4vw); right: max(24px, 2.6vw); }
 .gl #home, .gl #home a { color: transparent; }
 
 /* work: the index stays still, the world behind it changes */
@@ -119,6 +122,7 @@ aside a[aria-current] { opacity: 1; text-decoration: underline 1px; text-underli
 }
 
 @media (max-aspect-ratio: 9/10) {
+  header nav { gap: 20px; }
   #work { align-items: flex-start; padding-top: 74px; }
   table { width: 100%; }
   td > * { padding: 7px 0; }

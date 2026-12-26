@@ -6,6 +6,9 @@
 <title>Ray</title>
 <meta name="description" content="Work by Ray Ma in TouchDesigner and 3D printing. New York.">
 <link rel="canonical" href="https://raymadesign.com/">
+<link rel="alternate" hreflang="en" href="https://raymadesign.com/">
+<link rel="alternate" hreflang="zh" href="https://raymadesign.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://raymadesign.com/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:title" content="Ray">
@@ -14,6 +17,11 @@
 <meta property="og:url" content="https://raymadesign.com/">
 <meta property="og:image" content="https://raymadesign.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+// a device set to Chinese opens the Chinese site, unless English was chosen here before
+try { var lang = localStorage.getItem('lang'); } catch {}
+if (/^zh/i.test(lang || navigator.language)) location.replace('zh/' + location.search + location.hash);
+</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <noscript><style>[hidden] { display: block !important; } #home, #project, #stage { display: none !important; } header { position: static; } body { background: #15171a; } #plain { padding: 0 var(--edge) 12vh; } #plain article { padding-top: 8vh; } #plain img { max-width: 100%; height: auto; }</style></noscript>
@@ -27,10 +35,12 @@
     <a href="#work">Work</a>
     <a href="#about">About Me</a>
     <a href="https://www.instagram.com/hongy1rayma/">Instagram</a>
+    <a href="zh/" lang="zh-CN" data-lang="zh">中文</a>
   </nav>
 </header>
 <main id="home" data-cloth hidden>
   <h1>Ray</h1>
+  <a href="zh/" lang="zh-CN" data-lang="zh">中文</a>
   <nav>
     <a href="#work">Work</a>
     <a href="#about">About Me</a>
